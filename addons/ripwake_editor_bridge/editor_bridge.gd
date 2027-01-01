@@ -274,8 +274,12 @@ func _exit_tree() -> void:
 		scene_closed.disconnect(_on_scene_closed)
 	if scene_changed.is_connected(_on_scene_changed):
 		scene_changed.disconnect(_on_scene_changed)
-		get_undo_redo().history_changed.disconnect(_on_step_made)
-		get_undo_redo().version_changed.disconnect(_on_step_moved)
+	var undo := get_undo_redo()
+	if undo != null:
+		if undo.history_changed.is_connected(_on_step_made):
+			undo.history_changed.disconnect(_on_step_made)
+		if undo.version_changed.is_connected(_on_step_moved):
+			undo.version_changed.disconnect(_on_step_moved)
 	var files: EditorFileSystem = EditorInterface.get_resource_filesystem()
 	if files != null and files.sources_changed.is_connected(_on_scan_done):
 		files.sources_changed.disconnect(_on_scan_done)

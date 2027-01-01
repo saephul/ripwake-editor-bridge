@@ -798,7 +798,10 @@ NODE = _text("Path below the scene's top node, for example Room/Crate. '.' is th
 PARENT = _text("Node that gets the new one as a child. '.' is the top node.", default=".")
 PLACE = {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 3}
 POSITION = {**PLACE, "description": "[x, y, z], or [x, y] for a 2D node or screen control"}
-ROTATION = {**PLACE, "description": "[x, y, z] in degrees; a 2D node takes [0, 0, angle]", "minItems": 3}
+ROTATION = {
+    "type": ["array", "number"], "items": {"type": "number"}, "minItems": 3, "maxItems": 3,
+    "description": "[x, y, z] in degrees in 3D, or a single angle (or [0, 0, angle]) for a 2D node",
+}
 SCALE = {**PLACE, "description": "[x, y, z], or [x, y] for a 2D node or screen control"}
 VEC3 = {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
 COLOR = {
@@ -999,6 +1002,8 @@ def _misfit(key: str, value: Any, rule: dict[str, Any]) -> str:
             return f"parameter '{key}' must be " + (f"from {low} to {high}" if high is not None else f"at least {low}")
         return ""
     if isinstance(value, list) and rule["minItems"] <= len(value) <= rule["maxItems"] and all(map(_is_number, value)):
+        return ""
+    if key == "rotation_degrees" and _is_number(value):
         return ""
     if key == "color":
         if isinstance(value, str) and value.strip():

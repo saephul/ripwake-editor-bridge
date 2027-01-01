@@ -54,8 +54,9 @@ Open an issue. Please name your Godot version, your assistant and what you asked
 
 On [itch.io](https://saephul.itch.io):
 
-- [Reactive World](https://saephul.itch.io/ripwake-reactive-world) ($9.99): oil, fire, water and steam that react with each other, for Godot 4.8
-- [Writer's Desk](https://saephul.itch.io/ripwake-writers-desk) (free, Premium $4.99): AI agents bring you the scenes of your story that need a human touch
+- [Asset Doctor Pro](https://saephul.itch.io/ripwake-asset-doctor-pro) ($9.99): offline Windows asset browser and 3D model validator with 3D fault highlighting and MCP server
+- [Reactive World](https://saephul.itch.io/ripwake-reactive-world) ($6.99): oil, fire, water and steam that react with each other, for Godot 4.8
+- [Writer's Desk](https://saephul.itch.io/ripwake-writers-desk) (free, Premium $3.99): AI agents bring you the scenes of your story that need a human touch
 - Free: [Player Lab](https://saephul.itch.io/ripwake-player-lab), [Asset Doctor](https://saephul.itch.io/ripwake-asset-doctor), [Workshop Kit](https://saephul.itch.io/ripwake-workshop-kit)
 
 AI coding assistants were used to write, test and document this tool. See [AI_DISCLOSURE.md](addons/ripwake_editor_bridge/AI_DISCLOSURE.md). Ripwake Tools is independent and not affiliated with the Godot Engine project.
